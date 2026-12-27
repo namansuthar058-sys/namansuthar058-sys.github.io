@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naman Suthar | Portfolio</title>
+  <!-- FONTS: Clash Display (headings), DM Sans (text), Instrument Serif (emphasis) -->
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress"></div>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <header>
+    <a href="#home" class="logo">Naman Suthar<b>.</b></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme-btn" type="button">Theme</button>
+  </header>
+
+  <main>
+    <!-- EDIT: your main headline -->
+    <section id="home" class="glow">
+      <p class="label">B.Tech ECE · MSIT · 2nd year</p>
+      <h1>
+        <span class="w">Curious</span> <span class="w">by</span> <span class="w">nature,</span><br>
+        <em><span class="w">learning</span></em> <span class="w">by</span> <span class="w">building.</span>
+      </h1>
+      <p class="now">Right now exploring <em id="rotate">Java</em></p>
+      <a class="btn" href="#contact">Get in touch →</a>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <p><span>Data structures ✦ Algorithms ✦ Java ✦ HTML ✦ Learning in public ✦&nbsp;</span><span>Data structures ✦ Algorithms ✦ Java ✦ HTML ✦ Learning in public ✦&nbsp;</span></p>
+    </div>
+
+    <!-- EDIT: about text -->
+    <section id="about" class="block split reveal">
+      <h2>About <em>me</em></h2>
+      <p class="big">I'm a 4th semester B.Tech ECE student at MSIT. I like learning new things, and I <em>give my best</em> in everything I do.</p>
+    </section>
+
+    <!-- EDIT: copy one <li> to add a skill -->
+    <section id="skills" class="block reveal">
+      <h2>What I'm <em>learning</em></h2>
+      <ul class="rows">
+        <li class="glow"><span>01</span><h3>DSA in Java</h3><p>Problem solving</p></li>
+        <li class="glow"><span>02</span><h3>HTML</h3><p>Building for the web</p></li>
+      </ul>
+    </section>
+
+    <!-- EDIT: copy one <article> to add a project -->
+    <section id="projects" class="block reveal">
+      <h2>Selected <em>work</em></h2>
+      <article class="project">
+        <div class="preview glow" aria-hidden="true"><span>Aa</span></div>
+        <div>
+          <h3>This portfolio</h3>
+          <p>My first website, with light and dark themes. More projects coming soon.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="contact" class="block split reveal">
+      <div>
+        <h2>Let's <em>talk.</em></h2>
+        <p>Have an idea or just want to say hello?</p>
+        <p><a class="link" href="https://github.com/namansuthar058-sys">GitHub ↗</a></p>
+        <p><a class="link" href="https://www.linkedin.com/in/naman-suthar-60664a381?utm_source=share_via&utm_content=profile&utm_medium=member_android">LinkedIn ↗</a></p>
+      </div>
+      <!-- EDIT: replace YOUR_FORM_ID with your Formspree form ID -->
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <label>Your name<input type="text" name="name" required></label>
+        <label>Your email<input type="email" name="email" required></label>
+        <label>Your message<textarea name="message" rows="4" required></textarea></label>
+        <button class="btn" type="submit">Send message →</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>© 2026 Naman Suthar</footer>
+  <script src="script.js"></script>
+</body>
+</html>

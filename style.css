@@ -1,0 +1,164 @@
+/* ===== 1. COLOURS (change these) ===== */
+:root {                      /* light theme */
+  --bg: #F7F4FF;
+  --surface: #FFFFFF;
+  --primary: #6941D9;
+  --accent: #DDF16B;
+  --secondary: #A34E8D;
+  --text: #211B32;
+  --muted: #6F687D;
+  --border: #E5DDF4;
+}
+[data-theme="dark"] {
+  --bg: #11101A;
+  --surface: #1B1927;
+  --primary: #A88BFF;
+  --accent: #DDF16B;
+  --secondary: #E9A5D5;
+  --text: #F5F1FF;
+  --muted: #B0A8C3;
+  --border: #383347;
+}
+
+/* ===== 2. FONTS (change these) ===== */
+:root {
+  --heading: "Clash Display", sans-serif;
+  --body: "DM Sans", sans-serif;
+  --serif: "Instrument Serif", serif;
+}
+
+/* ===== 3. Basics ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 1.05rem/1.6 var(--body);
+  transition: background-color .4s, color .4s;
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-family: var(--heading); font-weight: 600; line-height: 1.05; }
+h2 { font-size: clamp(2.2rem, 5vw, 4rem); margin-bottom: 2rem; }
+em { font-family: var(--serif); font-weight: 400; color: var(--primary); }
+a { color: inherit; text-decoration: none; }
+
+/* ===== 4. Header ===== */
+header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem;
+  padding: 1rem 6vw;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.logo { font: 600 1.2rem var(--heading); margin-right: auto; }
+.logo b { color: var(--primary); }
+nav { display: flex; gap: 1.5rem; }
+nav a, .link {
+  background: linear-gradient(var(--primary), var(--primary)) left bottom / 0 2px no-repeat;
+  transition: background-size .3s;
+}
+nav a:hover, .link:hover { background-size: 100% 2px; }
+.progress {
+  position: fixed; top: 0; left: 0; z-index: 20;
+  height: 3px; width: 100%;
+  background: var(--primary);
+  transform: scaleX(0); transform-origin: left;
+}
+
+/* ===== 5. Buttons ===== */
+button, .btn {
+  display: inline-block;
+  font: 600 .95rem var(--body);
+  padding: .6rem 1.3rem;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .25s, background-color .25s;
+}
+.btn { background: var(--accent); color: #211B32; border-color: transparent; }
+button:hover, .btn:hover { transform: translateY(-3px); }
+button:active, .btn:active { transform: scale(.96); }
+
+/* ===== 6. Cursor effects ===== */
+.glow {
+  background-image: radial-gradient(350px circle at var(--x, -999px) var(--y, -999px),
+    color-mix(in srgb, var(--primary) 28%, transparent), transparent 70%);
+}
+.cursor { display: none; }
+
+/* ===== 7. Home ===== */
+#home { min-height: 82vh; padding: 5rem 6vw; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.label { color: var(--muted); margin-bottom: 1.5rem; }
+h1 { font-size: clamp(2.7rem, 8.5vw, 7.5rem); letter-spacing: -.02em; }
+h1 em { font-size: 1.12em; }
+.w { display: inline-block; transition: color .3s, transform .3s; animation: rise .8s both; }
+.w:hover { color: var(--secondary); transform: translateY(-8px) rotate(-2deg); }
+.w:nth-of-type(2) { animation-delay: .1s; }
+.w:nth-of-type(3) { animation-delay: .2s; }
+@keyframes rise { from { opacity: 0; translate: 0 40px; } }
+.now { margin: 2rem 0; align-self: flex-end; font-size: 1.3rem; }
+.now em { display: inline-block; font-size: 2.2rem; min-width: 8ch; }
+.swap { animation: rise .5s; }
+
+/* ===== 8. Moving strip ===== */
+.ticker { background: var(--accent); color: #211B32; overflow: hidden; white-space: nowrap; padding: .8rem 0; font: 600 1.3rem var(--heading); }
+.ticker p { display: flex; width: max-content; animation: slide 25s linear infinite; }
+.ticker:hover p { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ===== 9. Sections ===== */
+.block { padding: 6rem 6vw; border-bottom: 1px solid var(--border); scroll-margin-top: 4rem; }
+.split { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; }
+.big { font: 500 clamp(1.4rem, 2.8vw, 2.3rem)/1.4 var(--heading); }
+
+.rows { list-style: none; }
+.rows li {
+  display: grid; grid-template-columns: 4rem 1fr auto; align-items: center; gap: 1rem;
+  padding: 2rem 1rem; border-top: 1px solid var(--border);
+  transition: padding .3s;
+}
+.rows li:hover { padding-left: 2.5rem; }
+.rows h3 { font-size: clamp(1.6rem, 4vw, 3rem); transition: color .3s; }
+.rows li:hover h3 { color: var(--primary); }
+.rows span, .rows p { color: var(--muted); }
+
+.project { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: end; }
+.project h3 { font-size: 2.2rem; margin-bottom: .8rem; }
+.preview {
+  aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden;
+  background-color: var(--surface); border: 1px solid var(--border);
+  display: grid; place-items: center;
+}
+.preview span { font: italic 9rem var(--serif); color: var(--primary); transition: transform .5s; }
+.project:hover .preview span { transform: scale(1.3) rotate(-8deg); }
+
+/* ===== 10. Contact form ===== */
+form { display: grid; gap: 1.2rem; justify-items: start; }
+label { width: 100%; color: var(--muted); }
+input, textarea {
+  display: block; width: 100%; margin-top: .3rem;
+  font: inherit; color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: .8rem 1rem;
+}
+input:focus, textarea:focus { outline: 2px solid var(--primary); }
+footer { padding: 2rem 6vw; color: var(--muted); }
+
+/* ===== 11. Scroll animation ===== */
+.js .reveal { opacity: 0; transform: translateY(50px); transition: opacity .8s, transform .8s; }
+.js .reveal.show { opacity: 1; transform: none; }
+
+/* ===== 12. Phones and reduced motion ===== */
+@media (max-width: 700px) {
+  .split, .project { grid-template-columns: 1fr; }
+  .rows li { grid-template-columns: 2.5rem 1fr; }
+  .rows p { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; }
+}
